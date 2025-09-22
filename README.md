@@ -20,12 +20,14 @@ An existing EKS cluster (e.g., eksbackuprestore)
 An S3 bucket (e.g., vishnu-15021-m)
 
 # 🔹 Step 1: Install Velero CLI
+```
 sudo apt update
 sudo apt install -y wget tar
 wget https://github.com/vmware-tanzu/velero/releases/download/v1.16.2/velero-v1.16.2-linux-amd64.tar.gz
 tar -xvzf velero-v1.16.2-linux-amd64.tar.gz
 sudo mv velero-v1.16.2-linux-amd64/velero /usr/local/bin/
 velero version
+```
 
 # 🔹 Step 2: Create IAM Policy for Velero
 
@@ -79,12 +81,14 @@ nano ~/velero-creds/credentials-velero
 ```
 
 Add:
+```
 
 [default]
 aws_access_key_id = <YOUR_ACCESS_KEY>
 aws_secret_access_key = <YOUR_SECRET_KEY>
+```
 
-🔹 Step 4: Install Velero in the Cluster
+#🔹 Step 4: Install Velero in the Cluster
 ```
 velero install \
     --provider aws \
@@ -99,7 +103,7 @@ Check Velero pod:
 ```
 kubectl get pods -n velero
 ```
-🔹 Step 5: Backup & Restore Test
+#🔹 Step 5: Backup & Restore Test
 Deploy Nginx
 ```
 kubectl create deployment nginx --image=nginx
@@ -107,20 +111,20 @@ kubectl expose deployment nginx --port=80 --type=LoadBalancer
 kubectl get all
 ```
 
-Take Backup
+# Take Backup
 ```
 velero backup create nginx-backup --include-namespaces default
 velero backup get
 ```
 
-Delete Resources
+# Delete Resources
 ```
 kubectl delete deployment nginx
 kubectl delete svc nginx
 ```
 
 
-Restore from Backup
+# Restore from Backup
 ```
 velero restore create --from-backup nginx-backup
 kubectl get all
